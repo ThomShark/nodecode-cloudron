@@ -3,6 +3,10 @@ name: Build and Publish Container
 on:
   push:
     branches: [main]
+    paths:
+      - Dockerfile
+      - start.sh
+      - .github/workflows/build.yml
   workflow_dispatch:
 
 permissions:
