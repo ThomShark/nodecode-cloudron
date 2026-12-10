@@ -1,0 +1,36 @@
+name: Build and Publish Container
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/thomshark/nodecode-cloudron:0.1.23
+            ghcr.io/thomshark/nodecode-cloudron:latest
+
+      - name: Verify image digest
+        run: echo "IMAGE_DIGEST=${{ steps.push.outputs.digest }}"

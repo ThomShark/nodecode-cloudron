@@ -1,0 +1,39 @@
+{
+  "id": "ai.nodecode.cloudronapp",
+  "title": "Nodecode",
+  "author": "Foresight Labs",
+  "packagerName": "Foresight Labs",
+  "packagerUrl": "https://nodecode.ai/",
+  "contactEmail": "hi+ops@nodecode.ai",
+  "version": "0.1.23",
+  "upstreamVersion": "0.1.23",
+  "manifestVersion": 2,
+  "minBoxVersion": "10.0.0",
+  "website": "https://nodecode.ai/",
+  "documentationUrl": "https://nodecode.ai/docs/gateway",
+  "packageUrl": "https://github.com/ThomShark/nodecode-cloudron",
+  "icon": "file://logo.png",
+  "iconUrl": "https://raw.githubusercontent.com/ThomShark/nodecode-cloudron/main/logo.png",
+  "mediaLinks": [
+    "https://raw.githubusercontent.com/ThomShark/nodecode-cloudron/main/screenshots/web-ui.png",
+    "https://raw.githubusercontent.com/ThomShark/nodecode-cloudron/main/screenshots/control-cells.png"
+  ],
+  "tagline": "Self-evolving Common Lisp coding agent with web UI and chat channels",
+  "description": "file://DESCRIPTION.md",
+  "changelog": "file://CHANGELOG.md",
+  "postInstallMessage": "file://POSTINSTALL.md",
+  "httpPort": 8000,
+  "healthCheckPath": "/healthz",
+  "memoryLimit": 2147483648,
+  "addons": {
+    "localstorage": {},
+    "proxyAuth": {}
+  },
+  "tags": [
+    "ai",
+    "agent",
+    "coding",
+    "mcp",
+    "development"
+  ]
+}
